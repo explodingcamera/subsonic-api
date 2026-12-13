@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v3.5.0 - 2026-12-13
+
+### Added
+
+- `Child` now includes audio properties, `mediaType`, ISRCs, works, movements, and groupings.
+- Added artist disambiguation, disc and radio station cover art, playlist `readonly` and `validUntil` fields, and lyric line end times.
+
+### Fixed
+
+- `scrobble` accepts an array of timestamps for multiple tracks, and `savePlayQueue` allows omitting `position`.
+- `getNewestPodcasts` accepts `count` instead of `since`. `getUser` requires `username`, and `updateInternetRadioStation` requires `name` and `streamUrl`
+- `Child.genres` and `AlbumID3.genres` are now `ItemGenre[]`. Read each genre's `name` property. `ArtistID3.albumCount` is now optional.
+
 ## v3.4.1 - 2026-10-18
 
 ### Fixed

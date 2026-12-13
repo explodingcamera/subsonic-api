@@ -40,10 +40,10 @@
 		"lint": "biome check ./src"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.8",
-		"bun-types": "^1.4.4",
+		"@biomejs/biome": "^2.6.11",
+		"bun-types": "^1.4.5",
 		"esbuild": "^0.28.2",
-		"release-it": "^21.1.2",
+		"release-it": "^21.2.0",
 		"typescript": "^7.0.2"
 	},
 	"release-it": {

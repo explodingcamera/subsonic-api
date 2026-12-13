@@ -16,7 +16,7 @@ export interface AlbumID3 {
 	userRating?: number;
 	recordLabels?: RecordLabel[];
 	musicBrainzId?: string;
-	genres?: string[];
+	genres?: ItemGenre[];
 	artists?: ArtistID3[];
 	displayArtist?: string;
 	releaseTypes?: string[];
@@ -32,12 +32,17 @@ export interface AlbumID3 {
 export interface DiscTitle {
 	disc: number;
 	title: string;
+	coverArt?: string;
 }
 
 export interface ItemDate {
 	year?: number;
 	month?: number;
 	day?: number;
+}
+
+export interface ItemGenre {
+	name: string;
 }
 
 export interface RecordLabel {
@@ -75,7 +80,7 @@ export interface Artist {
 }
 
 export interface ArtistID3 {
-	albumCount: number;
+	albumCount?: number;
 	artistImageUrl?: string;
 	coverArt?: string;
 	id: string;
@@ -83,6 +88,7 @@ export interface ArtistID3 {
 	starred?: Date | string;
 	musicBrainzId?: string;
 	sortName?: string;
+	disambiguation?: string;
 	roles?: string[];
 }
 
@@ -153,6 +159,9 @@ export interface Child {
 	artistId?: string;
 	averageRating?: number;
 	bitRate?: number;
+	bitDepth?: number;
+	samplingRate?: number;
+	channelCount?: number;
 	bookmarkPosition?: number;
 	contentType?: string;
 	coverArt?: string;
@@ -176,6 +185,7 @@ export interface Child {
 	transcodedContentType?: string;
 	transcodedSuffix?: string;
 	type?: MediaType;
+	mediaType?: "song" | "album" | "artist";
 	userRating?: number;
 	year?: number;
 	played?: string;
@@ -183,7 +193,8 @@ export interface Child {
 	comment?: string;
 	sortName?: string;
 	musicBrainzId?: string;
-	genres?: string[];
+	isrc?: string[];
+	genres?: ItemGenre[];
 	artists?: ArtistID3[];
 	displayArtist?: string;
 	albumArtists?: ArtistID3[];
@@ -193,6 +204,20 @@ export interface Child {
 	moods?: string[];
 	replayGain?: ReplayGain;
 	explicitStatus?: string;
+	works?: Work[];
+	movements?: Movement[];
+	groupings?: string[];
+}
+
+export interface Work {
+	name: string;
+	musicBrainzId?: string;
+}
+
+export interface Movement {
+	name: string;
+	number?: number;
+	count?: number;
 }
 
 export interface Contributor {
@@ -249,6 +274,7 @@ export interface Indexes {
 }
 
 export interface InternetRadioStation {
+	coverArt?: string;
 	homePageUrl?: string;
 	id: string;
 	name: string;
@@ -324,6 +350,8 @@ export interface Playlist {
 	public?: boolean;
 	songCount: number;
 	allowedUser?: string[];
+	readonly?: boolean;
+	validUntil?: Date | string;
 }
 
 export interface Playlists {
@@ -517,6 +545,7 @@ export interface StructuredLyrics {
 export interface Line {
 	value: string;
 	start?: number;
+	end?: number;
 }
 
 export interface Agent {

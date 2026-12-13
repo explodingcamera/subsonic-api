@@ -774,7 +774,7 @@ export default class SubsonicAPI {
 			SubsonicResponse<{
 				playlists: Playlists;
 			}>
-		>("getPlaylists.view", args, ["created", "changed", "starred"]);
+		>("getPlaylists.view", args, ["created", "changed", "starred", "validUntil"]);
 	}
 
 	async getPlaylist(args: { id: string }) {
@@ -782,7 +782,7 @@ export default class SubsonicAPI {
 			SubsonicResponse<{
 				playlist: PlaylistWithSongs;
 			}>
-		>("getPlaylist.view", args, ["created", "changed", "starred"]);
+		>("getPlaylist.view", args, ["created", "changed", "starred", "validUntil"]);
 	}
 
 	async createPlaylist(args: { playlistId?: string; name?: string; songId?: string[] }) {
@@ -790,7 +790,7 @@ export default class SubsonicAPI {
 			SubsonicResponse<{
 				playlist: PlaylistWithSongs;
 			}>
-		>("createPlaylist.view", args, ["created", "changed", "starred"]);
+		>("createPlaylist.view", args, ["created", "changed", "starred", "validUntil"]);
 	}
 
 	async updatePlaylist(args: {
@@ -805,7 +805,7 @@ export default class SubsonicAPI {
 			SubsonicResponse<{
 				playlist: Playlist;
 			}>
-		>("updatePlaylist.view", args, ["created", "changed", "starred"]);
+		>("updatePlaylist.view", args, ["created", "changed", "starred", "validUntil"]);
 	}
 
 	async deletePlaylist(args: { id: string }) {
@@ -902,7 +902,7 @@ export default class SubsonicAPI {
 		return this.#requestJSON<SubsonicBaseResponse>("setRating.view", args);
 	}
 
-	async scrobble(args: { id: string | string[]; submission?: boolean; time?: number }) {
+	async scrobble(args: { id: string | string[]; submission?: boolean; time?: number | number[] }) {
 		return this.#requestJSON<SubsonicBaseResponse>("scrobble.view", args);
 	}
 
@@ -966,7 +966,7 @@ export default class SubsonicAPI {
 		]);
 	}
 
-	async getNewestPodcasts(args?: { since?: number }) {
+	async getNewestPodcasts(args?: { count?: number }) {
 		return this.#requestJSON<
 			SubsonicResponse<{
 				newestPodcasts: NewestPodcasts;
@@ -1048,8 +1048,8 @@ export default class SubsonicAPI {
 
 	async updateInternetRadioStation(args: {
 		id: string;
-		name?: string;
-		streamUrl?: string;
+		name: string;
+		streamUrl: string;
 		homepageUrl?: string;
 	}) {
 		return this.#requestJSON<SubsonicBaseResponse>("updateInternetRadioStation.view", args);
@@ -1071,7 +1071,7 @@ export default class SubsonicAPI {
 		return this.#requestJSON<SubsonicBaseResponse>("addChatMessage.view", args);
 	}
 
-	async getUser(args?: { username?: string }) {
+	async getUser(args: { username: string }) {
 		return this.#requestJSON<
 			SubsonicResponse<{
 				user: User;
@@ -1200,7 +1200,7 @@ export default class SubsonicAPI {
 	/**
 	 * @param args.id Optional on OpenSubsonic-compatible servers
 	 */
-	async savePlayQueue(args: { id?: string | string[]; current?: string; position: number }) {
+	async savePlayQueue(args: { id?: string | string[]; current?: string; position?: number }) {
 		return this.#requestJSON<SubsonicBaseResponse>("savePlayQueue.view", args);
 	}
 
